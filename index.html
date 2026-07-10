@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon SPA Game</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Animaciones personalizadas */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+        }
+
+        @keyframes bounce-soft {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes hp-drain {
+            0% { width: 100%; }
+            100% { width: var(--hp-percent); }
+        }
+
+        .animate-fade-in { animation: fadeIn 0.5s ease-in-out; }
+        .animate-slide-in-left { animation: slideInLeft 0.5s ease-in-out; }
+        .animate-pulse-glow { animation: pulse-glow 2s infinite; }
+        .animate-bounce-soft { animation: bounce-soft 1s ease-in-out infinite; }
+        .hp-drain { animation: hp-drain 0.8s ease-in-out forwards; }
+
+        /* Dark mode personalizado */
+        :root {
+            color-scheme: light;
+        }
+
+        html.dark {
+            color-scheme: dark;
+        }
+
+        /* Scroll personalizado */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        html.dark ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* Loader spinning */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e2e8f0;
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        html.dark .spinner {
+            border-color: #334155;
+            border-top-color: #60a5fa;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Type badges coloring */
+        .type-normal { @apply bg-gray-400 text-white; }
+        .type-fire { @apply bg-red-500 text-white; }
+        .type-water { @apply bg-blue-500 text-white; }
+        .type-grass { @apply bg-green-500 text-white; }
+        .type-electric { @apply bg-yellow-400 text-gray-900; }
+        .type-ice { @apply bg-cyan-400 text-white; }
+        .type-fighting { @apply bg-orange-700 text-white; }
+        .type-poison { @apply bg-purple-500 text-white; }
+        .type-ground { @apply bg-yellow-700 text-white; }
+        .type-flying { @apply bg-indigo-400 text-white; }
+        .type-psychic { @apply bg-pink-500 text-white; }
+        .type-bug { @apply bg-lime-500 text-white; }
+        .type-rock { @apply bg-gray-600 text-white; }
+        .type-ghost { @apply bg-purple-700 text-white; }
+        .type-dragon { @apply bg-indigo-600 text-white; }
+        .type-dark { @apply bg-gray-800 text-white; }
+        .type-steel { @apply bg-gray-500 text-white; }
+        .type-fairy { @apply bg-pink-400 text-white; }
+
+        /* Card hover effect */
+        .pokemon-card {
+            @apply transition-all duration-300 hover:shadow-xl hover:scale-105;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-slate-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-white dark:bg-slate-800 shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-gamepad text-2xl text-blue-500"></i>
+                <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
+                    Pokémon SPA Game
+                </h1>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex items-center gap-6">
+                <a href="#/" class="nav-link flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-700 transition-colors">
+                    <i class="fas fa-home"></i>
+                    <span class="hidden sm:inline">Inicio</span>
+                </a>
+                <a href="#/pokedex" class="nav-link flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-700 transition-colors">
+                    <i class="fas fa-book"></i>
+                    <span class="hidden sm:inline">Pokédex</span>
+                </a>
+                <a href="#/battle" class="nav-link flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-700 transition-colors">
+                    <i class="fas fa-sword"></i>
+                    <span class="hidden sm:inline">Batalla</span>
+                </a>
+                <button id="darkModeToggle" class="p-2 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-700 transition-colors">
+                    <i class="fas fa-moon text-lg"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main App Container -->
+    <main class="min-h-screen">
+        <div id="app" class="max-w-6xl mx-auto px-4 py-8">
+            <!-- Routes se renderizarán aquí -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-slate-800 mt-16 py-8 border-t dark:border-slate-700">
+        <div class="max-w-6xl mx-auto px-4 text-center text-gray-600 dark:text-gray-400">
+            <p>
+                <i class="fas fa-pokémon"></i> Pokémon SPA Game © 2025 | 
+                <a href="https://pokeapi.co/" target="_blank" class="text-blue-500 hover:underline">Datos por PokéAPI</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
